@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.miempresa</groupId>
+        <artifactId>MiApp-ear</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>MiApp-ear-module</artifactId>
+    <packaging>ear</packaging>
+    <name>MiApp - EAR Packager</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.miempresa</groupId>
+            <artifactId>MiApp-ejb</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+            <groupId>com.miempresa</groupId>
+            <artifactId>MiApp-war</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ear-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <version>8</version>
+                    <defaultLibBundleDir>lib</defaultLibBundleDir>
+                    <generateApplicationXml>false</generateApplicationXml>
+                    <modules>
+                        <ejbModule>
+                            <groupId>com.miempresa</groupId>
+                            <artifactId>MiApp-ejb</artifactId>
+                            <bundleFileName>MiApp-ejb-1.0-SNAPSHOT.jar</bundleFileName>
+                        </ejbModule>
+                        <webModule>
+                            <groupId>com.miempresa</groupId>
+                            <artifactId>MiApp-war</artifactId>
+                            <bundleFileName>MiApp-war-1.0-SNAPSHOT.war</bundleFileName>
+                            <contextRoot>/MiApp</contextRoot>
+                        </webModule>
+                    </modules>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
